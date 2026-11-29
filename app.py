@@ -388,6 +388,16 @@ if st.session_state.active_notebook:
                     notebooks.update({nb_title: updated_list})
                     save_user_notebooks(st.session_state.current_user, notebooks)
                     st.rerun()
+
+    if nb_title != "Общая тетрадь" and len(notebooks) > 1:
+        st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
+        with st.expander("Настройки тетради"):
+            st.warning(f"Тетрадь «{nb_title}» и все конспекты внутри неё будут удалены без возможности восстановления.")
+            if st.button("Удалить эту тетрадь", key=f"del_nb_{nb_title}"):
+                notebooks.pop(nb_title, None)
+                save_user_notebooks(st.session_state.current_user, notebooks)
+                st.session_state.active_notebook = None
+                st.rerun()
     st.stop()
 
 st.markdown(f"""
