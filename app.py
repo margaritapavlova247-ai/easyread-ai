@@ -264,13 +264,13 @@ with st.sidebar:
         notes_count = len(notebooks.get(nb_name, ()))
         label_text = f"◦  {nb_name}  ({notes_count})" if notes_count > 0 else f"◦  {nb_name}"
         if nb_name != "Общая тетрадь" and len(notebooks) > 1:
-            c_nb, c_dots = st.columns((4.2, 1), gap="small")
+            c_nb, c_dots = st.columns((5.5, 1), gap="small", vertical_alignment="center")
             with c_nb:
                 if st.button(label_text, key=f"nb_btn_{nb_name}"):
                     st.session_state.active_notebook = nb_name
                     st.rerun()
             with c_dots:
-                with st.popover("⋮"):
+                with st.popover("⋮", use_container_width=True):
                     if st.button("Удалить тетрадь", key=f"del_nb_{nb_name}"):
                         notebooks.pop(nb_name, None)
                         save_user_notebooks(st.session_state.current_user, notebooks)
@@ -308,9 +308,9 @@ st.markdown("""
     section.main div.stButton > button p { color: #FAFBF2 !important; }
     section[data-testid="stSidebar"] div.stButton > button { background-color: #F4F5E7 !important; color: #2C331A !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid #C5CA92 !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }
     section[data-testid="stSidebar"] div.stButton > button p { color: #2C331A !important; }
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] > button { background: transparent !important; border: none !important; box-shadow: none !important; padding: 6px 4px !important; margin-top: 4px !important; color: #4D5929 !important; opacity: 0.15; transition: opacity 0.18s; }
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] > button, section[data-testid="stSidebar"] div[data-testid="stPopover"] > button:hover { opacity: 1 !important; background-color: rgba(127, 142, 71, 0.16) !important; border-radius: 8px !important; }
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] svg { display: none !important; }
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] button { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; color: #1E2312 !important; font-size: 20px !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:hover, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:focus { opacity: 1 !important; background: transparent !important; }
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] { display: none !important; width: 0 !important; height: 0 !important; }
     </style>
 """, unsafe_allow_html=True)
 if st.session_state.active_notebook:
