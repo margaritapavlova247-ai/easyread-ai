@@ -325,41 +325,104 @@ with st.sidebar:
             st.rerun()
 st.markdown(f"""
     <style>
-    .stApp {{ background-color: {pal['bg']}; background-image: radial-gradient({pal['dot']} 1.1px, transparent 1.1px); background-size: 24px 24px; color: {pal['text']}; }}
-    header[data-testid="stHeader"] {{ background-color: transparent !important; }}
-    section[data-testid="stSidebar"] {{ background-color: {pal['sidebar']} !important; border-right: 1px solid {pal['sidebar_border']}; }}
+    .stApp, div[data-testid="stAppViewContainer"], section[data-testid="stMain"] {{
+        background-color: {pal['bg']} !important;
+        background-image: radial-gradient({pal['dot']} 1.1px, transparent 1.1px) !important;
+        background-size: 24px 24px !important;
+        color: {pal['text']} !important;
+    }}
+    header[data-testid="stHeader"], div[data-testid="stToolbar"] {{ background-color: transparent !important; }}
+    section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
+        background-color: {pal['sidebar']} !important;
+        border-right: 1px solid {pal['sidebar_border']} !important;
+    }}
     .block-container {{ max-width: 800px !important; padding-top: 2rem !important; padding-bottom: 4.5rem !important; }}
-    p, label, span, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {{ color: {pal['text']}; }}
+    p, label, span, div, li, h1, h2, h3, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {{
+        color: {pal['text']} !important;
+    }}
     p, label, .stMarkdown p, .stRadio label p {{ font-size: 18px !important; line-height: 1.65 !important; }}
-    .hero-banner {{ background-color: {pal['hero']}; border: 1.5px solid {pal['hero_border']}; box-shadow: 0 12px 28px {pal['shadow']}; padding: 34px 32px; border-radius: 22px; color: {pal['text']}; margin-bottom: 26px; }}
-    .hero-chip {{ display: inline-block; background-color: {pal['chip_bg']}; color: {pal['text']} !important; border: 1px solid {pal['chip_border']}; padding: 4px 12px; border-radius: 8px; font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }}
+    .hero-banner {{
+        background-color: {pal['hero']} !important; border: 1.5px solid {pal['hero_border']} !important;
+        box-shadow: 0 12px 28px {pal['shadow']}; padding: 34px 32px; border-radius: 22px; margin-bottom: 26px;
+    }}
+    .hero-chip {{
+        display: inline-block; background-color: {pal['chip_bg']} !important; color: {pal['text']} !important;
+        border: 1px solid {pal['chip_border']} !important; padding: 4px 12px; border-radius: 8px;
+        font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+    }}
     .hero-heading {{ font-family: 'Lora', serif !important; font-size: 38px !important; font-weight: 700 !important; color: {pal['text']} !important; margin: 0 !important; line-height: 1.15 !important; }}
     .hero-desc {{ font-size: 17px !important; color: {pal['subtext']} !important; font-weight: 500; margin-top: 10px !important; }}
     .step-header {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(130, 140, 140, 0.25); padding-bottom: 10px; margin-bottom: 14px; }}
     .step-left {{ display: flex; align-items: center; gap: 12px; }}
-    .step-pill {{ background-color: {pal['pill']}; color: {pal['btn_text']} !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }}
+    .step-pill {{ background-color: {pal['pill']} !important; color: {pal['btn_text']} !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }}
     .step-title {{ font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: {pal['text']} !important; }}
-    .step-ornament {{ color: {pal['btn']}; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }}
-    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper {{ background-color: {pal['card']} !important; border-radius: 20px !important; border: 1.5px solid {pal['card_border']} !important; box-shadow: 0 8px 22px {pal['shadow']} !important; padding: 24px 26px !important; margin: 16px 0 !important; }}
-    div[role="radiogroup"] label {{ background-color: {pal['radio_bg']} !important; padding: 13px 18px !important; border-radius: 12px !important; border: 1.5px solid {pal['card_border']} !important; margin-bottom: 10px !important; }}
+    .step-ornament {{ color: {pal['btn']} !important; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }}
+    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper {{
+        background-color: {pal['card']} !important; border-radius: 20px !important;
+        border: 1.5px solid {pal['card_border']} !important; box-shadow: 0 8px 22px {pal['shadow']} !important;
+        padding: 24px 26px !important; margin: 16px 0 !important;
+    }}
+    div[role="radiogroup"] label {{
+        background-color: {pal['radio_bg']} !important; padding: 13px 18px !important; border-radius: 12px !important;
+        border: 1.5px solid {pal['card_border']} !important; margin-bottom: 10px !important;
+    }}
     div[role="radiogroup"] label:hover {{ background-color: {pal['radio_hover']} !important; border-color: {pal['hero_border']} !important; }}
-    textarea, input[type="text"], div[data-baseweb="select"] > div {{ font-size: 17px !important; border-radius: 12px !important; background-color: {pal['input_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important; }}
+    textarea, input[type="text"], div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
+        font-size: 17px !important; border-radius: 12px !important;
+        background-color: {pal['input_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important;
+    }}
     textarea, input[type="text"] {{ padding: 14px !important; }}
-    div[data-testid="stExpander"] {{ background-color: {pal['radio_bg']} !important; border: 1px solid {pal['card_border']} !important; border-radius: 14px !important; }}
-    section[data-testid="stFileUploaderDropzone"] {{ background-color: {pal['input_bg']} !important; border: 1.5px dashed {pal['hero_border']} !important; border-radius: 14px !important; }}
-    section[data-testid="stFileUploaderDropzone"] button {{ background-color: {pal['btn']} !important; color: {pal['btn_text']} !important; border: 1px solid {pal['btn_border']} !important; }}
-    div[data-baseweb="popover"] > div {{ background-color: {pal['popover_bg']} !important; border: 1px solid {pal['card_border']} !important; }}
-    .exam-sheet {{ background-color: {pal['card']}; padding: 28px; border-radius: 20px; border: 1.5px solid {pal['card_border']}; border-top: 5px solid {pal['hero_border']}; margin: 26px 0 18px 0; text-align: center; }}
+    ul[role="listbox"], ul[role="listbox"] li, div[data-baseweb="popover"] > div, div[data-baseweb="menu"] {{
+        background-color: {pal['popover_bg']} !important; color: {pal['text']} !important; border-color: {pal['card_border']} !important;
+    }}
+    ul[role="listbox"] li:hover {{ background-color: {pal['radio_hover']} !important; }}
+    div[data-testid="stExpander"], details {{
+        background-color: {pal['radio_bg']} !important; border: 1.5px solid {pal['card_border']} !important; border-radius: 14px !important;
+    }}
+    div[data-testid="stExpander"] summary, details summary {{
+        background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; border-radius: 14px !important;
+    }}
+    section[data-testid="stFileUploaderDropzone"] {{
+        background-color: {pal['input_bg']} !important; border: 1.5px dashed {pal['hero_border']} !important; border-radius: 14px !important;
+    }}
+    div[data-testid="stAlert"] {{
+        background-color: {pal['radio_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important;
+    }}
+    .exam-sheet {{
+        background-color: {pal['card']} !important; padding: 28px; border-radius: 20px; border: 1.5px solid {pal['card_border']} !important;
+        border-top: 5px solid {pal['hero_border']} !important; margin: 26px 0 18px 0; text-align: center;
+    }}
     .exam-sheet h2 {{ font-family: 'Lora', serif !important; color: {pal['text']} !important; }}
-    .result-badge-card {{ background-color: {pal['radio_hover']}; border: 1.5px solid {pal['hero_border']}; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; }}
-    .result-score {{ font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: {pal['score']}; line-height: 1.1 !important; }}
-    button[data-testid="stBaseButton-secondary"], button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-secondaryFormSubmit"], button[data-testid="stBaseButton-primaryFormSubmit"] {{ background-color: {pal['btn']} !important; color: {pal['btn_text']} !important; font-size: 17px !important; font-weight: 700 !important; padding: 11px 20px !important; border-radius: 12px !important; border: 1px solid {pal['btn_border']} !important; width: 100%; margin-top: 4px !important; }}
-    button[data-testid="stBaseButton-secondary"] p, button[data-testid="stBaseButton-primary"] p, button[data-testid="stBaseButton-secondaryFormSubmit"] p, button[data-testid="stBaseButton-primaryFormSubmit"] p {{ color: {pal['btn_text']} !important; font-weight: 700 !important; }}
-    section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"], section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondaryFormSubmit"], section[data-testid="stSidebar"] div[data-testid="stPopover"] button {{ background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid {pal['sidebar_border']} !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }}
-    section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] p, section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondaryFormSubmit"] p, section[data-testid="stSidebar"] div[data-testid="stPopover"] button p {{ color: {pal['text']} !important; }}
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button {{ background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; font-size: 20px !important; font-weight: 900 !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }}
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button:hover {{ opacity: 1 !important; background: transparent !important; }}
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] {{ display: none !important; width: 0 !important; height: 0 !important; }}
+    .result-badge-card {{
+        background-color: {pal['radio_hover']} !important; border: 1.5px solid {pal['hero_border']} !important;
+        border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px;
+    }}
+    .result-score {{ font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: {pal['score']} !important; line-height: 1.1 !important; }}
+    section[data-testid="stMain"] button, div[data-testid="stAppViewContainer"] section[data-testid="stMain"] button {{
+        background-color: {pal['btn']} !important; color: {pal['btn_text']} !important; font-size: 17px !important; font-weight: 700 !important;
+        padding: 11px 20px !important; border-radius: 12px !important; border: 1px solid {pal['btn_border']} !important; width: 100%; margin-top: 4px !important;
+    }}
+    section[data-testid="stMain"] button p, section[data-testid="stMain"] button span {{ color: {pal['btn_text']} !important; font-weight: 700 !important; }}
+    section[data-testid="stSidebar"] button {{
+        background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; font-size: 16px !important; font-weight: 600 !important;
+        padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid {pal['sidebar_border']} !important;
+        text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%;
+    }}
+    section[data-testid="stSidebar"] button p, section[data-testid="stSidebar"] button span {{ color: {pal['text']} !important; }}
+    section[data-testid="stSidebar"] button:hover {{ background-color: {pal['radio_hover']} !important; border-color: {pal['hero_border']} !important; }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button {{
+        background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+        min-height: 0 !important; height: 36px !important; font-size: 20px !important; font-weight: 900 !important;
+        justify-content: center !important; opacity: 0; transition: opacity 0.16s ease;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button,
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button:hover {{
+        opacity: 1 !important; background: transparent !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button svg,
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] {{
+        display: none !important; width: 0 !important; height: 0 !important;
+    }}
     </style>
 """, unsafe_allow_html=True)
 
