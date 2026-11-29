@@ -99,7 +99,8 @@ defaults = (
     ("grade_result", None),
     ("active_notebook", None),
     ("show_new_nb_form", False),
-    ("input_tab", "Вставить текст")
+    ("input_tab", "Вставить текст"),
+    ("site_theme", "olive")
 )
 for key, val in defaults:
     if key not in st.session_state:
@@ -214,11 +215,36 @@ if not st.session_state.current_user:
                         st.error(f"Ошибка регистрации: {e}")
     st.stop()
 notebooks = get_user_notebooks(st.session_state.current_user)
+is_blue = st.session_state.site_theme == "blue"
+
+pal = {
+    "bg": "#EEF5F6" if is_blue else "#F2F3E4",
+    "dot": "#C6DFE8" if is_blue else "#D5D9B4",
+    "text": "#1C3542" if is_blue else "#2C331A",
+    "subtext": "#2A4B5C" if is_blue else "#343D1F",
+    "muted": "#3F697D" if is_blue else "#4D5929",
+    "sidebar": "#E0EEF1" if is_blue else "#E8EAD0",
+    "sidebar_border": "#B3D2E5" if is_blue else "#C5CA92",
+    "hero": "#9AC7CC" if is_blue else "#BCC484",
+    "hero_border": "#8BB8D4" if is_blue else "#9BA45E",
+    "chip_bg": "#D8E9E6" if is_blue else "#E7E9C8",
+    "chip_border": "#9AC7CC" if is_blue else "#A8B16D",
+    "card": "#D8E9E6" if is_blue else "#E6E8C5",
+    "card_border": "#B3D2E5" if is_blue else "#BFC588",
+    "radio_bg": "#EEF5F6" if is_blue else "#F4F5E7",
+    "radio_hover": "#C6DFE8" if is_blue else "#DCE0B0",
+    "input_bg": "#F7FBFC" if is_blue else "#F8F9EF",
+    "btn": "#6CA4C4" if is_blue else "#7F8E47",
+    "btn_border": "#588FAE" if is_blue else "#6B7939",
+    "pill": "#7FAFC9" if is_blue else "#9BA45E",
+    "score": "#3B6B85" if is_blue else "#4A5627",
+    "shadow": "rgba(108, 164, 196, 0.14)" if is_blue else "rgba(127, 142, 71, 0.12)"
+}
 
 with st.sidebar:
     st.markdown(f"""
-        <div style="background-color: #BCC484; border: 1.5px solid #9BA45E; padding: 18px 20px; border-radius: 16px; color: #242B14; margin-bottom: 14px;">
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: #3D4722; font-weight: 800;">❖ Личный профиль</div>
+        <div style="background-color: {pal['hero']}; border: 1.5px solid {pal['hero_border']}; padding: 18px 20px; border-radius: 16px; color: {pal['text']}; margin-bottom: 14px;">
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: {pal['muted']}; font-weight: 800;">❖ Личный профиль</div>
             <div style="font-size: 20px; font-weight: 800; margin-top: 2px;">{st.session_state.current_user}</div>
         </div>
     """, unsafe_allow_html=True)
@@ -231,7 +257,7 @@ with st.sidebar:
         st.query_params.clear()
         st.rerun()
 
-    st.markdown("<hr style='margin:16px 0; border-color: rgba(127, 142, 71, 0.25);'>", unsafe_allow_html=True)
+    st.markdown("<hr style='margin:16px 0; border-color: rgba(100, 120, 110, 0.25);'>", unsafe_allow_html=True)
 
     if st.button("✧ Новый конспект", key="home_btn"):
         st.session_state.active_notebook = None
@@ -241,7 +267,7 @@ with st.sidebar:
 
     col_title, col_plus = st.columns((4, 1))
     with col_title:
-        st.markdown("<div style='font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#4D5929; padding-top:9px;'>❖ Мои тетради</div>", unsafe_allow_html=True)
+        st.markdown(f"<div style='font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:{pal['muted']}; padding-top:9px;'>❖ Мои тетради</div>", unsafe_allow_html=True)
     with col_plus:
         if st.button("+", key="add_nb_btn", help="Создать новую тетрадь"):
             st.session_state.show_new_nb_form = not st.session_state.show_new_nb_form
@@ -282,35 +308,41 @@ with st.sidebar:
                 st.session_state.active_notebook = nb_name
                 st.rerun()
 
-st.markdown("""
+    st.markdown("<hr style='margin:18px 0 12px 0; border-color: rgba(100, 120, 110, 0.25);'>", unsafe_allow_html=True)
+    theme_btn_label = "◐ Тема: Небесно-мятная" if is_blue else "◐ Тема: Оливковая"
+    if st.button(theme_btn_label, key="switch_theme_btn", help="Переключить цветовую тему сайта"):
+        st.session_state.site_theme = "olive" if is_blue else "blue"
+        st.rerun()
+st.markdown(f"""
     <style>
-    section[data-testid="stSidebar"] { background-color: #E8EAD0 !important; border-right: 1px solid #C5CA92; }
-    .block-container { max-width: 800px !important; padding-top: 2rem !important; padding-bottom: 4.5rem !important; }
-    p, label, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p { font-size: 18px !important; line-height: 1.65 !important; color: #2C331A; }
-    .hero-banner { background-color: #BCC484; border: 1.5px solid #9BA45E; box-shadow: 0 12px 28px rgba(127, 142, 71, 0.12); padding: 34px 32px; border-radius: 22px; color: #242B14; margin-bottom: 26px; }
-    .hero-chip { display: inline-block; background-color: #E7E9C8; color: #36401E !important; border: 1px solid #A8B16D; padding: 4px 12px; border-radius: 8px; font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
-    .hero-heading { font-family: 'Lora', serif !important; font-size: 38px !important; font-weight: 700 !important; color: #242B14 !important; margin: 0 !important; line-height: 1.15 !important; }
-    .hero-desc { font-size: 17px !important; color: #343D1F !important; font-weight: 500; margin-top: 10px !important; }
-    .step-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(127, 142, 71, 0.25); padding-bottom: 10px; margin-bottom: 14px; }
-    .step-left { display: flex; align-items: center; gap: 12px; }
-    .step-pill { background-color: #9BA45E; color: #FAFBF2 !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }
-    .step-title { font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: #2C331A !important; }
-    .step-ornament { color: #6E7E3E; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }
-    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper { background-color: #E6E8C5 !important; border-radius: 20px !important; border: 1.5px solid #BFC588 !important; box-shadow: 0 8px 22px rgba(127, 142, 71, 0.08) !important; padding: 24px 26px !important; margin: 16px 0 !important; }
-    div[role="radiogroup"] label { background-color: #F4F5E7 !important; padding: 13px 18px !important; border-radius: 12px !important; border: 1.5px solid #BFC588 !important; margin-bottom: 10px !important; }
-    div[role="radiogroup"] label:hover { background-color: #DCE0B0 !important; border-color: #8C9650 !important; }
-    textarea, input[type="text"] { font-size: 17px !important; border-radius: 12px !important; padding: 14px !important; background-color: #F8F9EF !important; border: 1.5px solid #BFC588 !important; color: #2C331A !important; }
-    .exam-sheet { background-color: #E6E8C5; padding: 28px; border-radius: 20px; border: 1.5px solid #BFC588; border-top: 5px solid #8C9650; margin: 26px 0 18px 0; text-align: center; }
-    .exam-sheet h2 { font-family: 'Lora', serif !important; color: #2C331A !important; }
-    .result-badge-card { background-color: #DCE0B0; border: 1.5px solid #9BA45E; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; }
-    .result-score { font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: #4A5627; line-height: 1.1 !important; }
-    section.main div.stButton > button { background-color: #7F8E47 !important; color: #FAFBF2 !important; font-size: 17px !important; font-weight: 700 !important; padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid #6B7939 !important; width: 100%; margin-top: 6px !important; }
-    section.main div.stButton > button p { color: #FAFBF2 !important; }
-    section[data-testid="stSidebar"] div.stButton > button { background-color: #F4F5E7 !important; color: #2C331A !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid #C5CA92 !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }
-    section[data-testid="stSidebar"] div.stButton > button p { color: #2C331A !important; }
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] button { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; color: #1E2312 !important; font-size: 20px !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:hover, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:focus { opacity: 1 !important; background: transparent !important; }
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] { display: none !important; width: 0 !important; height: 0 !important; }
+    .stApp {{ background-color: {pal['bg']}; background-image: radial-gradient({pal['dot']} 1.1px, transparent 1.1px); background-size: 24px 24px; color: {pal['text']}; }}
+    section[data-testid="stSidebar"] {{ background-color: {pal['sidebar']} !important; border-right: 1px solid {pal['sidebar_border']}; }}
+    .block-container {{ max-width: 800px !important; padding-top: 2rem !important; padding-bottom: 4.5rem !important; }}
+    p, label, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {{ font-size: 18px !important; line-height: 1.65 !important; color: {pal['text']}; }}
+    .hero-banner {{ background-color: {pal['hero']}; border: 1.5px solid {pal['hero_border']}; box-shadow: 0 12px 28px {pal['shadow']}; padding: 34px 32px; border-radius: 22px; color: {pal['text']}; margin-bottom: 26px; }}
+    .hero-chip {{ display: inline-block; background-color: {pal['chip_bg']}; color: {pal['text']} !important; border: 1px solid {pal['chip_border']}; padding: 4px 12px; border-radius: 8px; font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }}
+    .hero-heading {{ font-family: 'Lora', serif !important; font-size: 38px !important; font-weight: 700 !important; color: {pal['text']} !important; margin: 0 !important; line-height: 1.15 !important; }}
+    .hero-desc {{ font-size: 17px !important; color: {pal['subtext']} !important; font-weight: 500; margin-top: 10px !important; }}
+    .step-header {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(100, 120, 110, 0.25); padding-bottom: 10px; margin-bottom: 14px; }}
+    .step-left {{ display: flex; align-items: center; gap: 12px; }}
+    .step-pill {{ background-color: {pal['pill']}; color: #FAFBF2 !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }}
+    .step-title {{ font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: {pal['text']} !important; }}
+    .step-ornament {{ color: {pal['btn']}; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }}
+    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper {{ background-color: {pal['card']} !important; border-radius: 20px !important; border: 1.5px solid {pal['card_border']} !important; box-shadow: 0 8px 22px {pal['shadow']} !important; padding: 24px 26px !important; margin: 16px 0 !important; }}
+    div[role="radiogroup"] label {{ background-color: {pal['radio_bg']} !important; padding: 13px 18px !important; border-radius: 12px !important; border: 1.5px solid {pal['card_border']} !important; margin-bottom: 10px !important; }}
+    div[role="radiogroup"] label:hover {{ background-color: {pal['radio_hover']} !important; border-color: {pal['hero_border']} !important; }}
+    textarea, input[type="text"] {{ font-size: 17px !important; border-radius: 12px !important; padding: 14px !important; background-color: {pal['input_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important; }}
+    .exam-sheet {{ background-color: {pal['card']}; padding: 28px; border-radius: 20px; border: 1.5px solid {pal['card_border']}; border-top: 5px solid {pal['hero_border']}; margin: 26px 0 18px 0; text-align: center; }}
+    .exam-sheet h2 {{ font-family: 'Lora', serif !important; color: {pal['text']} !important; }}
+    .result-badge-card {{ background-color: {pal['radio_hover']}; border: 1.5px solid {pal['hero_border']}; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; }}
+    .result-score {{ font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: {pal['score']}; line-height: 1.1 !important; }}
+    section.main div.stButton > button, div.stFormSubmitButton > button {{ background-color: {pal['btn']} !important; color: #FAFBF2 !important; font-size: 17px !important; font-weight: 700 !important; padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid {pal['btn_border']} !important; width: 100%; margin-top: 6px !important; }}
+    section.main div.stButton > button p, div.stFormSubmitButton > button p {{ color: #FAFBF2 !important; }}
+    section[data-testid="stSidebar"] div.stButton > button {{ background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid {pal['sidebar_border']} !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }}
+    section[data-testid="stSidebar"] div.stButton > button p {{ color: {pal['text']} !important; }}
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] button {{ background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; color: {pal['text']} !important; font-size: 20px !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:hover, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:focus {{ opacity: 1 !important; background: transparent !important; }}
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] {{ display: none !important; width: 0 !important; height: 0 !important; }}
     </style>
 """, unsafe_allow_html=True)
 if st.session_state.active_notebook:
@@ -464,7 +496,7 @@ if st.session_state.adapted_text:
 
 if st.session_state.show_quiz and st.session_state.quiz_data:
     qd = st.session_state.quiz_data
-    st.markdown('<div class="exam-sheet"><span class="sticker-tag">❖ Проверка знаний</span><h2 style="margin:8px 0 0 0; font-weight:700;">Контрольная работа</h2><p style="margin-top:6px; color:#343D1F;">Ответь на вопросы, соедини пары и напиши мини-эссе</p><div class="ornament-line"><span class="bar"></span><span>✧ ❖ ✧</span><span class="bar"></span></div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="exam-sheet"><span class="sticker-tag">❖ Проверка знаний</span><h2 style="margin:8px 0 0 0; font-weight:700;">Контрольная работа</h2><p style="margin-top:6px; color:{pal["subtext"]};">Ответь на вопросы, соедини пары и напиши мини-эссе</p><div class="ornament-line"><span class="bar"></span><span>✧ ❖ ✧</span><span class="bar"></span></div></div>', unsafe_allow_html=True)
     with st.form("control_work_form"):
         ans1 = st.radio(f"1. {qd.get('q1').get('question')}", qd.get('q1').get('options'), key="r1")
         ans2 = st.radio(f"2. {qd.get('q2').get('question')}", qd.get('q2').get('options'), key="r2")
@@ -500,7 +532,7 @@ if st.session_state.show_quiz and st.session_state.quiz_data:
 
 if st.session_state.grade_result:
     gr = st.session_state.grade_result
-    st.markdown(f'<div class="result-badge-card"><span class="sticker-tag">❖ Результат</span><div style="color:#343D1F; font-weight:800; font-size:14px; letter-spacing:1px; text-transform:uppercase; margin-top:10px;">Оценка за работу</div><div class="result-score">{gr.get("grade")} / 10</div><div class="ornament-line"><span class="bar"></span><span>✧ ❖ ✧</span><span class="bar"></span></div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="result-badge-card"><span class="sticker-tag">❖ Результат</span><div style="color:{pal["subtext"]}; font-weight:800; font-size:14px; letter-spacing:1px; text-transform:uppercase; margin-top:10px;">Оценка за работу</div><div class="result-score">{gr.get("grade")} / 10</div><div class="ornament-line"><span class="bar"></span><span>✧ ❖ ✧</span><span class="bar"></span></div></div>', unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown(gr.get("feedback"))
     if st.button("Закрыть разбор", key="close_grade_btn"):
