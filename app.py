@@ -215,37 +215,41 @@ if not st.session_state.current_user:
                         st.error(f"Ошибка регистрации: {e}")
     st.stop()
 notebooks = get_user_notebooks(st.session_state.current_user)
-is_blue = st.session_state.site_theme == "blue"
+t_mode = st.session_state.site_theme
 
-pal = {
-    "bg": "#EEF5F6" if is_blue else "#F2F3E4",
-    "dot": "#C6DFE8" if is_blue else "#D5D9B4",
-    "text": "#1C3542" if is_blue else "#2C331A",
-    "subtext": "#2A4B5C" if is_blue else "#343D1F",
-    "muted": "#3F697D" if is_blue else "#4D5929",
-    "sidebar": "#E0EEF1" if is_blue else "#E8EAD0",
-    "sidebar_border": "#B3D2E5" if is_blue else "#C5CA92",
-    "hero": "#9AC7CC" if is_blue else "#BCC484",
-    "hero_border": "#8BB8D4" if is_blue else "#9BA45E",
-    "chip_bg": "#D8E9E6" if is_blue else "#E7E9C8",
-    "chip_border": "#9AC7CC" if is_blue else "#A8B16D",
-    "card": "#D8E9E6" if is_blue else "#E6E8C5",
-    "card_border": "#B3D2E5" if is_blue else "#BFC588",
-    "radio_bg": "#EEF5F6" if is_blue else "#F4F5E7",
-    "radio_hover": "#C6DFE8" if is_blue else "#DCE0B0",
-    "input_bg": "#F7FBFC" if is_blue else "#F8F9EF",
-    "btn": "#6CA4C4" if is_blue else "#7F8E47",
-    "btn_border": "#588FAE" if is_blue else "#6B7939",
-    "pill": "#7FAFC9" if is_blue else "#9BA45E",
-    "score": "#3B6B85" if is_blue else "#4A5627",
-    "shadow": "rgba(108, 164, 196, 0.14)" if is_blue else "rgba(127, 142, 71, 0.12)"
-}
+if t_mode == "blue":
+    pal = {
+        "bg": "#EEF5F6", "dot": "#C6DFE8", "text": "#1C3542", "subtext": "#2A4B5C", "muted": "#3F697D",
+        "sidebar": "#E0EEF1", "sidebar_border": "#B3D2E5", "hero": "#9AC7CC", "hero_border": "#8BB8D4",
+        "chip_bg": "#D8E9E6", "chip_border": "#9AC7CC", "card": "#D8E9E6", "card_border": "#B3D2E5",
+        "radio_bg": "#EEF5F6", "radio_hover": "#C6DFE8", "input_bg": "#F7FBFC", "btn": "#6CA4C4",
+        "btn_border": "#588FAE", "btn_text": "#FAFBF2", "pill": "#7FAFC9", "score": "#3B6B85",
+        "shadow": "rgba(108, 164, 196, 0.14)", "popover_bg": "#EEF5F6"
+    }
+elif t_mode == "dark":
+    pal = {
+        "bg": "#2B2E33", "dot": "#454A52", "text": "#E6E7E9", "subtext": "#C8C9CC", "muted": "#B5AEA4",
+        "sidebar": "#33363C", "sidebar_border": "#4D5159", "hero": "#364259", "hero_border": "#687D9C",
+        "chip_bg": "#454A54", "chip_border": "#687D9C", "card": "#383C44", "card_border": "#555A64",
+        "radio_bg": "#2F3238", "radio_hover": "#46536B", "input_bg": "#26292E", "btn": "#687D9C",
+        "btn_border": "#8498B6", "btn_text": "#F4F5F7", "pill": "#576B8A", "score": "#9EB2CF",
+        "shadow": "rgba(0, 0, 0, 0.28)", "popover_bg": "#33363C"
+    }
+else:
+    pal = {
+        "bg": "#F2F3E4", "dot": "#D5D9B4", "text": "#2C331A", "subtext": "#343D1F", "muted": "#4D5929",
+        "sidebar": "#E8EAD0", "sidebar_border": "#C5CA92", "hero": "#BCC484", "hero_border": "#9BA45E",
+        "chip_bg": "#E7E9C8", "chip_border": "#A8B16D", "card": "#E6E8C5", "card_border": "#BFC588",
+        "radio_bg": "#F4F5E7", "radio_hover": "#DCE0B0", "input_bg": "#F8F9EF", "btn": "#7F8E47",
+        "btn_border": "#6B7939", "btn_text": "#FAFBF2", "pill": "#9BA45E", "score": "#4A5627",
+        "shadow": "rgba(127, 142, 71, 0.12)", "popover_bg": "#F4F5E7"
+    }
 
 with st.sidebar:
     st.markdown(f"""
         <div style="background-color: {pal['hero']}; border: 1.5px solid {pal['hero_border']}; padding: 18px 20px; border-radius: 16px; color: {pal['text']}; margin-bottom: 14px;">
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: {pal['muted']}; font-weight: 800;">❖ Личный профиль</div>
-            <div style="font-size: 20px; font-weight: 800; margin-top: 2px;">{st.session_state.current_user}</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: {pal['subtext']}; font-weight: 800;">❖ Личный профиль</div>
+            <div style="font-size: 20px; font-weight: 800; margin-top: 2px; color: {pal['text']};">{st.session_state.current_user}</div>
         </div>
     """, unsafe_allow_html=True)
 
@@ -257,7 +261,7 @@ with st.sidebar:
         st.query_params.clear()
         st.rerun()
 
-    st.markdown("<hr style='margin:16px 0; border-color: rgba(100, 120, 110, 0.25);'>", unsafe_allow_html=True)
+    st.markdown("<hr style='margin:16px 0; border-color: rgba(130, 140, 140, 0.25);'>", unsafe_allow_html=True)
 
     if st.button("✧ Новый конспект", key="home_btn"):
         st.session_state.active_notebook = None
@@ -308,41 +312,53 @@ with st.sidebar:
                 st.session_state.active_notebook = nb_name
                 st.rerun()
 
-    st.markdown("<hr style='margin:18px 0 12px 0; border-color: rgba(100, 120, 110, 0.25);'>", unsafe_allow_html=True)
-    theme_btn_label = "◐ Тема: Небесно-мятная" if is_blue else "◐ Тема: Оливковая"
-    if st.button(theme_btn_label, key="switch_theme_btn", help="Переключить цветовую тему сайта"):
-        st.session_state.site_theme = "olive" if is_blue else "blue"
-        st.rerun()
+    st.markdown("<hr style='margin:18px 0 12px 0; border-color: rgba(130, 140, 140, 0.25);'>", unsafe_allow_html=True)
+    with st.popover("◐  Сменить тему", use_container_width=True):
+        if st.button("1. Оливковая", key="th_olive"):
+            st.session_state.site_theme = "olive"
+            st.rerun()
+        if st.button("2. Небесно-мятная", key="th_blue"):
+            st.session_state.site_theme = "blue"
+            st.rerun()
+        if st.button("3. Тёмная", key="th_dark"):
+            st.session_state.site_theme = "dark"
+            st.rerun()
 st.markdown(f"""
     <style>
     .stApp {{ background-color: {pal['bg']}; background-image: radial-gradient({pal['dot']} 1.1px, transparent 1.1px); background-size: 24px 24px; color: {pal['text']}; }}
+    header[data-testid="stHeader"] {{ background-color: transparent !important; }}
     section[data-testid="stSidebar"] {{ background-color: {pal['sidebar']} !important; border-right: 1px solid {pal['sidebar_border']}; }}
     .block-container {{ max-width: 800px !important; padding-top: 2rem !important; padding-bottom: 4.5rem !important; }}
-    p, label, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {{ font-size: 18px !important; line-height: 1.65 !important; color: {pal['text']}; }}
+    p, label, span, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {{ color: {pal['text']}; }}
+    p, label, .stMarkdown p, .stRadio label p {{ font-size: 18px !important; line-height: 1.65 !important; }}
     .hero-banner {{ background-color: {pal['hero']}; border: 1.5px solid {pal['hero_border']}; box-shadow: 0 12px 28px {pal['shadow']}; padding: 34px 32px; border-radius: 22px; color: {pal['text']}; margin-bottom: 26px; }}
     .hero-chip {{ display: inline-block; background-color: {pal['chip_bg']}; color: {pal['text']} !important; border: 1px solid {pal['chip_border']}; padding: 4px 12px; border-radius: 8px; font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }}
     .hero-heading {{ font-family: 'Lora', serif !important; font-size: 38px !important; font-weight: 700 !important; color: {pal['text']} !important; margin: 0 !important; line-height: 1.15 !important; }}
     .hero-desc {{ font-size: 17px !important; color: {pal['subtext']} !important; font-weight: 500; margin-top: 10px !important; }}
-    .step-header {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(100, 120, 110, 0.25); padding-bottom: 10px; margin-bottom: 14px; }}
+    .step-header {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(130, 140, 140, 0.25); padding-bottom: 10px; margin-bottom: 14px; }}
     .step-left {{ display: flex; align-items: center; gap: 12px; }}
-    .step-pill {{ background-color: {pal['pill']}; color: #FAFBF2 !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }}
+    .step-pill {{ background-color: {pal['pill']}; color: {pal['btn_text']} !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }}
     .step-title {{ font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: {pal['text']} !important; }}
     .step-ornament {{ color: {pal['btn']}; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }}
     div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper {{ background-color: {pal['card']} !important; border-radius: 20px !important; border: 1.5px solid {pal['card_border']} !important; box-shadow: 0 8px 22px {pal['shadow']} !important; padding: 24px 26px !important; margin: 16px 0 !important; }}
     div[role="radiogroup"] label {{ background-color: {pal['radio_bg']} !important; padding: 13px 18px !important; border-radius: 12px !important; border: 1.5px solid {pal['card_border']} !important; margin-bottom: 10px !important; }}
     div[role="radiogroup"] label:hover {{ background-color: {pal['radio_hover']} !important; border-color: {pal['hero_border']} !important; }}
-    textarea, input[type="text"] {{ font-size: 17px !important; border-radius: 12px !important; padding: 14px !important; background-color: {pal['input_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important; }}
+    textarea, input[type="text"], div[data-baseweb="select"] > div {{ font-size: 17px !important; border-radius: 12px !important; background-color: {pal['input_bg']} !important; border: 1.5px solid {pal['card_border']} !important; color: {pal['text']} !important; }}
+    textarea, input[type="text"] {{ padding: 14px !important; }}
+    div[data-testid="stExpander"] {{ background-color: {pal['radio_bg']} !important; border: 1px solid {pal['card_border']} !important; border-radius: 14px !important; }}
+    section[data-testid="stFileUploaderDropzone"] {{ background-color: {pal['input_bg']} !important; border: 1.5px dashed {pal['hero_border']} !important; border-radius: 14px !important; }}
+    div[data-baseweb="popover"] > div {{ background-color: {pal['popover_bg']} !important; border: 1px solid {pal['card_border']} !important; }}
     .exam-sheet {{ background-color: {pal['card']}; padding: 28px; border-radius: 20px; border: 1.5px solid {pal['card_border']}; border-top: 5px solid {pal['hero_border']}; margin: 26px 0 18px 0; text-align: center; }}
     .exam-sheet h2 {{ font-family: 'Lora', serif !important; color: {pal['text']} !important; }}
     .result-badge-card {{ background-color: {pal['radio_hover']}; border: 1.5px solid {pal['hero_border']}; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; }}
     .result-score {{ font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: {pal['score']}; line-height: 1.1 !important; }}
-    section.main div.stButton > button, div.stFormSubmitButton > button {{ background-color: {pal['btn']} !important; color: #FAFBF2 !important; font-size: 17px !important; font-weight: 700 !important; padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid {pal['btn_border']} !important; width: 100%; margin-top: 6px !important; }}
-    section.main div.stButton > button p, div.stFormSubmitButton > button p {{ color: #FAFBF2 !important; }}
-    section[data-testid="stSidebar"] div.stButton > button {{ background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid {pal['sidebar_border']} !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }}
-    section[data-testid="stSidebar"] div.stButton > button p {{ color: {pal['text']} !important; }}
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] button {{ background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; color: {pal['text']} !important; font-size: 20px !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }}
-    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:hover, section[data-testid="stSidebar"] div[data-testid="stPopover"] button:focus {{ opacity: 1 !important; background: transparent !important; }}
-    section[data-testid="stSidebar"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] {{ display: none !important; width: 0 !important; height: 0 !important; }}
+    section.main div.stButton > button, div.stFormSubmitButton > button {{ background-color: {pal['btn']} !important; color: {pal['btn_text']} !important; font-size: 17px !important; font-weight: 700 !important; padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid {pal['btn_border']} !important; width: 100%; margin-top: 6px !important; }}
+    section.main div.stButton > button p, div.stFormSubmitButton > button p {{ color: {pal['btn_text']} !important; }}
+    section[data-testid="stSidebar"] div.stButton > button, section[data-testid="stSidebar"] div[data-testid="stPopover"] button {{ background-color: {pal['radio_bg']} !important; color: {pal['text']} !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid {pal['sidebar_border']} !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }}
+    section[data-testid="stSidebar"] div.stButton > button p, section[data-testid="stSidebar"] div[data-testid="stPopover"] button p {{ color: {pal['text']} !important; }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button {{ background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 36px !important; font-size: 20px !important; font-weight: 900 !important; justify-content: center !important; opacity: 0; transition: opacity 0.16s ease; }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] button, section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button:hover {{ opacity: 1 !important; }}
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button svg, section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] div[data-testid="stPopover"] button span[data-testid="stIconMaterial"] {{ display: none !important; width: 0 !important; height: 0 !important; }}
     </style>
 """, unsafe_allow_html=True)
 if st.session_state.active_notebook:
