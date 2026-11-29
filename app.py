@@ -217,7 +217,7 @@ notebooks = get_user_notebooks(st.session_state.current_user)
 
 with st.sidebar:
     st.markdown(f"""
-        <div style="background-color: #BCC484; border: 1.5px solid #9BA45E; padding: 18px 20px; border-radius: 16px; color: #242B14; margin-bottom: 14px; box-shadow: 0 6px 16px rgba(127,142,71,0.1);">
+        <div style="background-color: #BCC484; border: 1.5px solid #9BA45E; padding: 18px 20px; border-radius: 16px; color: #242B14; margin-bottom: 14px;">
             <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: #3D4722; font-weight: 800;">❖ Личный профиль</div>
             <div style="font-size: 20px; font-weight: 800; margin-top: 2px;">{st.session_state.current_user}</div>
         </div>
@@ -263,105 +263,54 @@ with st.sidebar:
     for nb_name in tuple(notebooks.keys()):
         notes_count = len(notebooks.get(nb_name, ()))
         label_text = f"◦  {nb_name}  ({notes_count})" if notes_count > 0 else f"◦  {nb_name}"
-        if st.button(label_text, key=f"nb_btn_{nb_name}"):
-            st.session_state.active_notebook = nb_name
-            st.rerun()
+        if nb_name != "Общая тетрадь" and len(notebooks) > 1:
+            c_nb, c_dots = st.columns((4.2, 1), gap="small")
+            with c_nb:
+                if st.button(label_text, key=f"nb_btn_{nb_name}"):
+                    st.session_state.active_notebook = nb_name
+                    st.rerun()
+            with c_dots:
+                with st.popover("⋮"):
+                    if st.button("Удалить тетрадь", key=f"del_nb_{nb_name}"):
+                        notebooks.pop(nb_name, None)
+                        save_user_notebooks(st.session_state.current_user, notebooks)
+                        if st.session_state.active_notebook == nb_name:
+                            st.session_state.active_notebook = None
+                        st.rerun()
+        else:
+            if st.button(label_text, key=f"nb_btn_{nb_name}"):
+                st.session_state.active_notebook = nb_name
+                st.rerun()
 
 st.markdown("""
     <style>
-    section[data-testid="stSidebar"] {
-        background-color: #E8EAD0 !important;
-        border-right: 1px solid #C5CA92;
-    }
+    section[data-testid="stSidebar"] { background-color: #E8EAD0 !important; border-right: 1px solid #C5CA92; }
     .block-container { max-width: 800px !important; padding-top: 2rem !important; padding-bottom: 4.5rem !important; }
-    p, label, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p {
-        font-size: 18px !important; line-height: 1.65 !important; color: #2C331A;
-    }
-    .hero-banner {
-        background-color: #BCC484;
-        border: 1.5px solid #9BA45E;
-        box-shadow: 0 12px 28px rgba(127, 142, 71, 0.12);
-        padding: 34px 32px; border-radius: 22px; color: #242B14; margin-bottom: 26px;
-    }
-    .hero-chip {
-        display: inline-block; background-color: #E7E9C8; color: #36401E !important;
-        border: 1px solid #A8B16D; padding: 4px 12px; border-radius: 8px;
-        font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
-    }
+    p, label, .stMarkdown p, .stRadio label p, .stSelectbox label p, .stTextArea label p, .stTextInput label p { font-size: 18px !important; line-height: 1.65 !important; color: #2C331A; }
+    .hero-banner { background-color: #BCC484; border: 1.5px solid #9BA45E; box-shadow: 0 12px 28px rgba(127, 142, 71, 0.12); padding: 34px 32px; border-radius: 22px; color: #242B14; margin-bottom: 26px; }
+    .hero-chip { display: inline-block; background-color: #E7E9C8; color: #36401E !important; border: 1px solid #A8B16D; padding: 4px 12px; border-radius: 8px; font-size: 11px !important; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
     .hero-heading { font-family: 'Lora', serif !important; font-size: 38px !important; font-weight: 700 !important; color: #242B14 !important; margin: 0 !important; line-height: 1.15 !important; }
     .hero-desc { font-size: 17px !important; color: #343D1F !important; font-weight: 500; margin-top: 10px !important; }
-    .step-header {
-        display: flex; align-items: center; justify-content: space-between;
-        border-bottom: 1px solid rgba(127, 142, 71, 0.25); padding-bottom: 10px; margin-bottom: 14px;
-    }
+    .step-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(127, 142, 71, 0.25); padding-bottom: 10px; margin-bottom: 14px; }
     .step-left { display: flex; align-items: center; gap: 12px; }
-    .step-pill {
-        background-color: #9BA45E; color: #FAFBF2 !important;
-        font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px;
-        letter-spacing: 0.9px; text-transform: uppercase;
-    }
-    .step-title {
-        font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: #2C331A !important;
-    }
+    .step-pill { background-color: #9BA45E; color: #FAFBF2 !important; font-size: 11px !important; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: 0.9px; text-transform: uppercase; }
+    .step-title { font-family: 'Lora', serif !important; font-size: 23px !important; font-weight: 700 !important; color: #2C331A !important; }
     .step-ornament { color: #6E7E3E; font-size: 14px; letter-spacing: 3px; opacity: 0.85; }
-    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper {
-        background-color: #E6E8C5 !important;
-        border-radius: 20px !important;
-        border: 1.5px solid #BFC588 !important;
-        box-shadow: 0 8px 22px rgba(127, 142, 71, 0.08) !important;
-        padding: 24px 26px !important;
-        margin: 16px 0 !important;
-    }
-    div[data-testid="stVerticalBlockBorderWrapper"] p, div.stVerticalBlockBorderWrapper p {
-        font-size: 18px !important; line-height: 1.75 !important; color: #2C331A !important;
-    }
-    div[role="radiogroup"] label {
-        background-color: #F4F5E7 !important; padding: 13px 18px !important; border-radius: 12px !important;
-        border: 1.5px solid #BFC588 !important; margin-bottom: 10px !important;
-        transition: all 0.15s ease;
-    }
-    div[role="radiogroup"] label:hover {
-        background-color: #DCE0B0 !important; border-color: #8C9650 !important;
-    }
-    textarea, input[type="text"] {
-        font-size: 17px !important; border-radius: 12px !important; padding: 14px !important;
-        background-color: #F8F9EF !important; border: 1.5px solid #BFC588 !important; color: #2C331A !important;
-    }
-    textarea:focus, input[type="text"]:focus {
-        border-color: #7F8E47 !important; background-color: #FCFDF7 !important;
-        box-shadow: 0 0 0 3px rgba(127, 142, 71, 0.14) !important;
-    }
-    .exam-sheet {
-        background-color: #E6E8C5; padding: 28px; border-radius: 20px; border: 1.5px solid #BFC588;
-        border-top: 5px solid #8C9650;
-        box-shadow: 0 10px 24px rgba(127, 142, 71, 0.09); margin: 26px 0 18px 0; text-align: center;
-    }
+    div[data-testid="stVerticalBlockBorderWrapper"], div.stVerticalBlockBorderWrapper { background-color: #E6E8C5 !important; border-radius: 20px !important; border: 1.5px solid #BFC588 !important; box-shadow: 0 8px 22px rgba(127, 142, 71, 0.08) !important; padding: 24px 26px !important; margin: 16px 0 !important; }
+    div[role="radiogroup"] label { background-color: #F4F5E7 !important; padding: 13px 18px !important; border-radius: 12px !important; border: 1.5px solid #BFC588 !important; margin-bottom: 10px !important; }
+    div[role="radiogroup"] label:hover { background-color: #DCE0B0 !important; border-color: #8C9650 !important; }
+    textarea, input[type="text"] { font-size: 17px !important; border-radius: 12px !important; padding: 14px !important; background-color: #F8F9EF !important; border: 1.5px solid #BFC588 !important; color: #2C331A !important; }
+    .exam-sheet { background-color: #E6E8C5; padding: 28px; border-radius: 20px; border: 1.5px solid #BFC588; border-top: 5px solid #8C9650; margin: 26px 0 18px 0; text-align: center; }
     .exam-sheet h2 { font-family: 'Lora', serif !important; color: #2C331A !important; }
-    .result-badge-card {
-        background-color: #DCE0B0; border: 1.5px solid #9BA45E; border-radius: 20px;
-        padding: 28px; text-align: center; margin-top: 24px; box-shadow: 0 10px 24px rgba(127, 142, 71, 0.1);
-    }
+    .result-badge-card { background-color: #DCE0B0; border: 1.5px solid #9BA45E; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; }
     .result-score { font-family: 'Lora', serif !important; font-size: 72px !important; font-weight: 700 !important; color: #4A5627; line-height: 1.1 !important; }
-    section.main div.stButton > button {
-        background-color: #7F8E47 !important; color: #FAFBF2 !important; font-size: 17px !important; font-weight: 700 !important;
-        padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid #6B7939 !important;
-        box-shadow: 0 4px 12px rgba(127, 142, 71, 0.16) !important; width: 100%; margin-top: 6px !important; transition: all 0.15s ease;
-    }
-    section.main div.stButton > button:hover {
-        background-color: #6E7E3E !important; transform: translateY(-1px);
-    }
-    section.main div.stButton > button p { color: #FAFBF2 !important; font-weight: 700 !important; }
-    section[data-testid="stSidebar"] div.stButton > button {
-        background-color: #F4F5E7 !important; color: #2C331A !important;
-        font-size: 16px !important; font-weight: 600 !important; padding: 9px 14px !important;
-        border-radius: 10px !important; border: 1px solid #C5CA92 !important;
-        box-shadow: none !important; text-align: left !important; justify-content: flex-start !important;
-        margin-top: 4px !important; margin-bottom: 4px !important; width: 100%; transition: 0.15s;
-    }
+    section.main div.stButton > button { background-color: #7F8E47 !important; color: #FAFBF2 !important; font-size: 17px !important; font-weight: 700 !important; padding: 12px 22px !important; border-radius: 12px !important; border: 1px solid #6B7939 !important; width: 100%; margin-top: 6px !important; }
+    section.main div.stButton > button p { color: #FAFBF2 !important; }
+    section[data-testid="stSidebar"] div.stButton > button { background-color: #F4F5E7 !important; color: #2C331A !important; font-size: 16px !important; font-weight: 600 !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid #C5CA92 !important; text-align: left !important; justify-content: flex-start !important; margin: 3px 0 !important; width: 100%; }
     section[data-testid="stSidebar"] div.stButton > button p { color: #2C331A !important; }
-    section[data-testid="stSidebar"] div.stButton > button:hover {
-        background-color: #DCE0B0 !important; border-color: #8C9650 !important;
-    }
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] > button { background: transparent !important; border: none !important; box-shadow: none !important; padding: 6px 4px !important; margin-top: 4px !important; color: #4D5929 !important; opacity: 0.15; transition: opacity 0.18s; }
+    section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:hover div[data-testid="stPopover"] > button, section[data-testid="stSidebar"] div[data-testid="stPopover"] > button:hover { opacity: 1 !important; background-color: rgba(127, 142, 71, 0.16) !important; border-radius: 8px !important; }
+    section[data-testid="stSidebar"] div[data-testid="stPopover"] svg { display: none !important; }
     </style>
 """, unsafe_allow_html=True)
 if st.session_state.active_notebook:
@@ -388,16 +337,6 @@ if st.session_state.active_notebook:
                     notebooks.update({nb_title: updated_list})
                     save_user_notebooks(st.session_state.current_user, notebooks)
                     st.rerun()
-
-    if nb_title != "Общая тетрадь" and len(notebooks) > 1:
-        st.markdown("<div style='margin-top:28px;'></div>", unsafe_allow_html=True)
-        with st.expander("Настройки тетради"):
-            st.warning(f"Тетрадь «{nb_title}» и все конспекты внутри неё будут удалены без возможности восстановления.")
-            if st.button("Удалить эту тетрадь", key=f"del_nb_{nb_title}"):
-                notebooks.pop(nb_title, None)
-                save_user_notebooks(st.session_state.current_user, notebooks)
-                st.session_state.active_notebook = None
-                st.rerun()
     st.stop()
 
 st.markdown(f"""
